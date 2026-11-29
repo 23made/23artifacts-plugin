@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "23artifacts",
-  "version": "0.1.54",
-  "description": "Publish what you make as a live, private-by-default address — a page with its images, video, sound and scripts, a deck, or a single file — share it with exactly the people you choose, and read and answer their comments.",
+  "version": "0.1.55",
+  "description": "One home for everything you make with AI: publish a page, a website, a slide deck or a file to a link that is private until you share it, choose exactly who can open it, and let your assistant read people's comments and make the changes.",
   "author": {
     "name": "23made",
     "email": "hello@23artifacts.com",
@@ -24,8 +24,8 @@
     "com.openai": {
       "interface": {
         "displayName": "23artifacts",
-        "shortDescription": "Publish private live links",
-        "longDescription": "23artifacts publishes what you make with your assistant — a page with its images, video, sound and scripts, a deck, or a single file — at a live address that is private until you share it. Choose exactly who can open it, and let people comment on the page itself; your assistant reads the comments, makes the changes and answers them. The plugin brings the 23artifacts connector and a skill that knows the platform: your workspace's themes, its real screenshots and logos, access, decks, large sites and the comment loop.",
+        "shortDescription": "Everything you make, one place",
+        "longDescription": "23artifacts is one home for everything you make with AI. Ask your assistant to publish a page, a whole website, a slide deck or a file, and it gets its own link, private until you decide to share it. Whatever you make, in whichever assistant, ends up in one place you can search, organize and come back to.\n\nShare with exactly the people you choose: a few by email, anyone with the link, or everyone. They can comment right on the page, or record themselves talking through it, and your assistant reads the feedback, makes the changes and replies. Slide decks stay editable in your browser and present from it. Every version is kept, so you can always go back, and everything is backed up every night.",
         "developerName": "23made",
         "category": "Productivity",
         "capabilities": [
