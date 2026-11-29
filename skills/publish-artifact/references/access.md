@@ -73,7 +73,7 @@ leaves, or is removed, stops being let in on their next request.
 update_access {
   artifact: "k3j2h9ab",
   add: [
-    { kind: "address", value: "dana@partner.co", role: "commenter" },
+    { kind: "email", value: "dana@partner.co", role: "commenter" },
     { kind: "domain", value: "acme.com", role: "viewer" },
   ],
   roles: [{ entry: "maker", role: "viewer" }],
@@ -152,7 +152,7 @@ so treat it as a secret and revoke it when the audience changes. Roles are read
 fresh on every request, so lowering or revoking a link takes effect within
 seconds.
 
-`get_access { artifact }` returns existing links to the model as `linkSummaries`: their ids, names, roles, preview settings, counts and dates, without bearer URLs. `views` counts opens by people; `previews` counts a chat or mail client fetching the card — pasted, not followed. Without `artifact`, it lists the workspace's links, each naming its artifact. When you need the actual URLs, use `get_access { artifact, includeLinkUrls: true }`, or `{ workspace, includeLinkUrls: true }` for the workspace. That returns full `links` under the same owner/admin authority. `update_access` returns summaries of existing links and complete newly created `newLinks`; it has no URL-inclusion selector. The interactive sharing panel retains its authorized Copy link and embed controls.
+`get_access { artifact }` returns existing links to the model as `linkSummaries`: their ids, names, roles, preview settings, counts and dates, without bearer URLs. `views` counts opens by people; `previews` counts a chat or mail client fetching the card — pasted, not followed. Without `artifact`, it lists the workspace's links, each naming its artifact. When you need the actual addresses, use `get_access { artifact, includeLinkAddresses: true }`, or `{ workspace, includeLinkAddresses: true }` for the workspace. That returns full `links` under the same owner/admin authority. `update_access` returns summaries of existing links and complete newly created `newLinks`; it has no URL-inclusion selector. The interactive sharing panel retains its authorized Copy link and embed controls.
 
 These collections can page. Continue with the result's `readScope.tool` and `readScope.arguments`, adding the returned `nextCursor` as `cursor`; do not change the URL selector between pages. Counts and offsets use `linkSummaries` for summaries and `links` for full links. A partial page is not the whole access list. Summary reads never fall back to raw whole-state or link-collection references that would reconstruct unrequested URLs. The `managing` guide explains complete-item retrieval and stale snapshots.
 

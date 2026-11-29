@@ -8,7 +8,7 @@ router: Files over 25 MB: staging in parts, or a shell upload.
 
 Inline, a save carries at most 25 MB a file, 50 MB in all and 2,000 files.
 Beyond that, upload the big files first and name each in the save as
-`{ "path": "video.mp4", "upload": "<uploadId>" }` — in `files`, or as a change
+`{ "path": "video.mp4", "upload": "<id>" }` — in `files`, or as a change
 in `changes` — and a save with uploaded files may total 5 GB (4 GB a file).
 Material has its own ceilings (see `library`). Three ways to upload; pick by
 where the bytes are.
@@ -64,7 +64,7 @@ Chunking a big tree through tool calls is slow; a shell POSTs it in one go:
    `curl -X POST "$UPLOAD_URL" -H "Content-Type: application/json" -d @save.json`
    — `/api/v1/artifacts/<artifact>/versions?session=…` for an artifact that exists, `/api/v1/artifacts?session=…` for a new one, whose body carries `name` and the address's `key` (the key may be left out; it is the address's). `changes` on a `base` work from a shell too, so a few changed files of a big site need not travel again.
 3. The same ceilings and the same answer as the tool, left-out paths included.
-4. Bigger single files (video and the like, up to 4 GB each): stage them with the resumable upload routes, the address's `?session=…` on every call — `POST /api/v1/uploads` `{ "filename", "size" }` → `{ uploadId, partSize }` (16 MB parts), `PUT /api/v1/uploads/<uploadId>/parts/<n>` per part (put a part again to resume), `POST /api/v1/uploads/<uploadId>/complete` — then name them in the save as `{ "path": "video.mp4", "upload": "<uploadId>" }`. The answer's `uploadsUrl` is that staging address.
+4. Bigger single files (video and the like, up to 4 GB each): stage them with the resumable upload routes, the address's `?session=…` on every call — `POST /api/v1/uploads` `{ "filename", "size" }` → `{ id, partSize }` (16 MB parts), `PUT /api/v1/uploads/<id>/parts/<n>` per part (put a part again to resume), `POST /api/v1/uploads/<id>/complete` — then name them in the save as `{ "path": "video.mp4", "upload": "<id>" }`. The answer's `uploadsUrl` is that staging address.
 
 A save that is refused spends nothing, so fix it and send it again. `revoke_credential` ends an address early. Many pieces of material at once go to the library's own upload address (`{ kind: "upload", library: true, batches }`) and `POST /api/v1/library` — see `library`.
 

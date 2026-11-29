@@ -31,7 +31,7 @@ Every change to what an artifact holds is one call, `save_artifact`. It makes a 
    - `workspace` — a handle, to make it in a workspace the person belongs to; their own when left out.
    - `kind` — `page`, `deck`, `markdown`, `file`, or a material kind (`image`, `video`, `sound`, `font`, `theme`). Left out, it is recognised from the content: a `document` is a deck, files with an entry page a page, one markdown file markdown, any other single file a file. A markdown artifact is shown to people as a page of ours, with the crate and comments, and read by a program at the same address as the file it is. Material is made only by naming its kind (see `library`). The kind is fixed at birth: a later save whose content does not fit it is refused naming the kind.
    - `description` (one line, at most 280 characters), `tags`, `access` and `preview` (see below).
-3. Give the person the `address` from the answer: `<id>.23a.so`, fixed from the moment the artifact exists — its only address. The answer also carries `id` (the identifier), `key` when it has one, `kind`, `state`, `version` (`number`, its own pinned `address`, `live`, `staged`), `files` (per path its `bytes` and `sha256` — compare them with your own files instead of fetching them back), `whoCanOpen` (every way in, as one sentence) and `dashboardUrl`. `next` says what comes next: the preview image being made, a staged version one `set_artifact_state` away, the workspace's default theme when the save did not use it.
+3. Give the person the `address` from the answer: `<id>.23a.so`, fixed from the moment the artifact exists — its only address. The answer also carries `id` (the identifier), `key` when it has one, `kind`, `state`, `version` (`number`, its own pinned `address`, `live`, `staged`), `files` (per path its `bytes` and `sha256` — compare them with your own files instead of fetching them back), `whoCanOpen` (every way in, as one sentence) and `manageUrl`. `next` says what comes next: the preview image being made, a staged version one `set_artifact_state` away, the workspace's default theme when the save did not use it.
 
 ## Saving by key
 
@@ -105,7 +105,7 @@ Pass `description` so the artifact can be found later: `list_artifacts` matches 
 
 ## Access, and what a link preview reveals
 
-`access` says who can open a new artifact, as entries with roles — `[{kind: "anyone", role: "viewer"}]` for public, `[{kind: "address", value: "dana@acme.com", role: "commenter"}]`, `[{kind: "workspace", role: "editor"}]`. Left out, the workspace's default applies — **private** unless one was set. `preview` (`{level: "generic"|"title"|"custom"|"full", title?, description?, includeScreenshot?}`) says what an unfurl of a gated artifact reveals; `generic`, the platform card, by default. Both belong to the save that makes the artifact; afterwards they change with `update_access`. See `access`.
+`access` says who can open a new artifact, as entries with roles — `[{kind: "anyone", role: "viewer"}]` for public, `[{kind: "email", value: "dana@acme.com", role: "commenter"}]`, `[{kind: "workspace", role: "editor"}]`. Left out, the workspace's default applies — **private** unless one was set. `preview` (`{level: "generic"|"title"|"custom"|"full", title?, description?, screenshot?}`) says what an unfurl of a gated artifact reveals; `generic`, the platform card, by default. Both belong to the save that makes the artifact; afterwards they change with `update_access`. See `access`.
 
 ## The sandbox
 
