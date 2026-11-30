@@ -56,10 +56,10 @@ A base older than the newest version is accepted, and the answer's `base.newer` 
 `as` decides how a save lands:
 
 - `"live"` (the default) — the new version is what the address serves, at once.
-- `"staged"` — the version is saved at its own pinned address and the address keeps serving what it served; `set_artifact_state { artifact, state: "live", version }` makes it live later. Until then only people who can edit the artifact see it, in a list or at that pinned address, after signing in there; to anyone else it is a version the artifact does not have. A first save staged leaves the artifact **offline**: nothing is live, and its address says so.
+- `"staged"` — the version is saved at its own pinned address and the address keeps serving what it served. The newest staged version can go live through `set_artifact_state { artifact, state: "live", version }`. Until then only people who can edit the artifact see it, in a list or at that pinned address, after signing in there; to anyone else it is a version the artifact does not have. A first save staged leaves the artifact **offline**: nothing is live, and its address says so.
 - `"draft"` — the artifact's draft: one per artifact, served at no address and read only by people who can edit it. Fill it whole, or with `changes` on `base: "draft"` (or on a version, which puts the draft back to that version first). Every save into the draft names the draft's `revision` it read — the answer gives the new one — and a stale revision is refused as a conflict carrying the current one, so two writers never overwrite each other unseen. `save_artifact { artifact, base: "draft" }` then makes the draft a version, live or staged. `get_artifact_files { artifact, version: "draft" }` reads it.
 
-Save live unless the person asked for a step before it goes live. Versions are immutable and going back is one `set_artifact_state` call, so saving live is already safe; a staged version sits unseen until someone makes it live. Someone who can edit but may not make changes live has a live save staged, and the answer says so and who may make it live.
+Save live unless the person asked for a step before it goes live. Versions are immutable. The person can select an earlier version in Versions on 23artifacts. A staged version sits unseen until someone makes it live. Someone who can edit but may not make changes live has a live save staged, and the answer says so and who may make it live.
 
 ## Copies and remixes
 

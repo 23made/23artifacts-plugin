@@ -69,6 +69,8 @@ leaves, or is removed, stops being let in on their next request.
 
 ## Changing it
 
+When someone asks to share an artifact, identify the recipient from the request. If it names a workspace role or membership rather than an address, use `get_workspace` to find the matching member. Use the artifact's address or ID in a shared workspace. Read `get_access`, change only the entries requested, and read `get_access` again after the change. Report who can open the artifact and what the recipient can do, then stop. A verified Commenter grant completes a request to let someone comment.
+
 ```
 update_access {
   artifact: "k3j2h9ab",
