@@ -18,7 +18,7 @@ An artifact is always one of three:
 
 Every read carries `state` as one of those three words, with `hasDraft` and `hasStaged` beside it.
 
-- `set_artifact_state { artifact, state: "live", version? }` can make the newest saved version live. An earlier version needs the person's confirmation in Versions on 23artifacts. The tool returns the management address and requested version while the artifact stays as it was. `{ state: "offline" }` stops serving and keeps everything. Within the thirty-day grace period, `live` with no version selects whichever version was live or the newest, subject to the same confirmation rule. `offline` restores with nothing live. Making changes live and taking offline need Make changes live. Restoring is the owner's.
+- `set_artifact_state { artifact, state: "live", version? }` can make the newest saved version live. For a shared workspace, use the artifact's ID or address from a read. An earlier version needs the person's confirmation in Versions on 23artifacts. The tool returns the management address and requested version while the artifact stays as it was. `{ state: "offline" }` stops serving and keeps everything. Within the thirty-day grace period, `live` with no version selects whichever version was live or the newest, subject to the same confirmation rule. `offline` restores with nothing live. Making changes live and taking offline need Make changes live. Restoring is the owner's.
 - `delete_artifact { artifact }` deletes the whole artifact — every version with it — for the thirty days; the answer says until when `set_artifact_state` brings it back. There is no deleting one version. The owner's.
 
 ## Finding
